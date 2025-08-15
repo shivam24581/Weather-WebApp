@@ -1,0 +1,159 @@
+/* Weather-based floating elements - positioned away from center */
+
+/* Sunny weather elements - sun shapes */
+.sunny-elements::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  top: 15%;
+  left: 10%;
+  background: rgba(255, 215, 0, 0.4);
+  border-radius: 50%;
+  box-shadow:
+    75vw 20vh 0 rgba(255, 215, 0, 0.3),
+    20vw 85vh 0 rgba(255, 165, 0, 0.35),
+    85vw 10vh 0 rgba(255, 255, 0, 0.25),
+    10vw 90vh 0 rgba(255, 215, 0, 0.4),
+    70vw 75vh 0 rgba(255, 165, 0, 0.3);
+  animation: floatSun 20s ease-in-out infinite alternate;
+}
+
+.sunny-elements::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: 5%;
+  left: 85%;
+  background: rgba(255, 255, 0, 0.5);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: floatStar 25s ease-in-out infinite alternate;
+}
+
+/* Rainy weather elements - raindrops and clouds */
+.rainy-elements::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 25px;
+  top: 5%;
+  left: 15%;
+  background: rgba(173, 216, 230, 0.6);
+  border-radius: 0 0 50% 50%;
+  box-shadow:
+    20vw 10vh 0 rgba(173, 216, 230, 0.5),
+    40vw 15vh 0 rgba(135, 206, 235, 0.4),
+    60vw 8vh 0 rgba(173, 216, 230, 0.6),
+    80vw 12vh 0 rgba(135, 206, 235, 0.5),
+    25vw 85vh 0 rgba(173, 216, 230, 0.4),
+    65vw 90vh 0 rgba(135, 206, 235, 0.6);
+  animation: floatRain 12s ease-in-out infinite;
+}
+
+.rainy-elements::before {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  top: 12%;
+  left: 75%;
+  background: rgba(192, 192, 192, 0.4);
+  border-radius: 50px;
+  box-shadow:
+    15vw 25vh 0 rgba(169, 169, 169, 0.3),
+    75vw 45vh 0 rgba(192, 192, 192, 0.35),
+    45vw 75vh 0 rgba(169, 169, 169, 0.25);
+  animation: floatCloud 18s ease-in-out infinite alternate;
+}
+
+/* Snowy weather elements - snowflakes and crystals */
+.snowy-elements::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 8%;
+  left: 20%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow:
+    15vw 15vh 0 rgba(255, 255, 255, 0.7),
+    35vw 25vh 0 rgba(255, 255, 255, 0.9),
+    55vw 18vh 0 rgba(255, 255, 255, 0.6),
+    75vw 22vh 0 rgba(255, 255, 255, 0.8),
+    20vw 85vh 0 rgba(255, 255, 255, 0.7),
+    40vw 90vh 0 rgba(255, 255, 255, 0.9),
+    65vw 80vh 0 rgba(255, 255, 255, 0.6);
+  animation: floatSnow 10s ease-in-out infinite;
+}
+
+.snowy-elements::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 15%;
+  left: 85%;
+  background: rgba(255, 255, 255, 0.7);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow:
+    25vw 35vh 0 rgba(255, 255, 255, 0.6),
+    70vw 55vh 0 rgba(255, 255, 255, 0.8),
+    50vw 75vh 0 rgba(255, 255, 255, 0.5);
+  animation: floatSnowflake 22s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes floatSun {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-30px) rotate(360deg); }
+}
+
+@keyframes floatStar {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-20px) rotate(-360deg); }
+}
+
+@keyframes floatRain {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(20px); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-15px) scale(1.1); }
+}
+
+@keyframes floatSnow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-20px) rotate(360deg); }
+}
+
+@keyframes floatSnowflake {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-25px) rotate(-360deg); }
+}
+
+/* Weather element container */
+.weather-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sunny-elements::after,
+  .sunny-elements::before,
+  .rainy-elements::after,
+  .rainy-elements::before,
+  .snowy-elements::after,
+  .snowy-elements::before {
+    transform: scale(0.7);
+  }
+}

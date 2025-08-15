@@ -1,0 +1,141 @@
+.info-box-bg {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft cloud effect */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 70%),
+              radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1), transparent 70%);
+  animation: cloudMove 20s linear infinite;
+}
+
+/* Circle 1 - Big Left */
+.info-box-bg::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: 20%;
+  left: 8%;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: floatElements 6s ease-in-out infinite alternate;
+  animation-delay: 0s;
+}
+
+/* Circle 2 - Big Right */
+.info-box-bg::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: 30%;
+  right: 8%;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  animation: floatElements 5.5s ease-in-out infinite alternate;
+  animation-delay: 1s;
+}
+
+/* Extra circles inside .info-box-bg without HTML changes */
+.info-box-bg .c1,
+.info-box-bg .c2,
+.info-box-bg .c3,
+.info-box-bg .c4,
+.info-box-bg .c5,
+.info-box-bg .c6 {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatElements 5s ease-in-out infinite alternate;
+}
+
+/* Circle 3 - Medium Left */
+.info-box-bg .c1 {
+  width: 90px;
+  height: 90px;
+  top: 50%;
+  left: 15%;
+  background: rgba(255, 255, 255, 0.25);
+  animation-delay: 1.5s;
+}
+
+/* Circle 4 - Medium Right */
+.info-box-bg .c2 {
+  width: 80px;
+  height: 80px;
+  top: 65%;
+  right: 15%;
+  background: rgba(255, 255, 255, 0.22);
+  animation-delay: 2s;
+}
+
+/* Circle 5 - Small Left */
+.info-box-bg .c3 {
+  width: 70px;
+  height: 70px;
+  top: 75%;
+  left: 12%;
+  background: rgba(255, 255, 255, 0.2);
+  animation-delay: 2.5s;
+}
+
+/* Circle 6 - Small Top Center */
+.info-box-bg .c4 {
+  width: 60px;
+  height: 60px;
+  top: 15%;
+  left: 45%;
+  background: rgba(255, 255, 255, 0.18);
+  animation-delay: 0.5s;
+}
+
+/* Circle 7 - Medium Bottom Center */
+.info-box-bg .c5 {
+  width: 85px;
+  height: 85px;
+  top: 80%;
+  left: 50%;
+  background: rgba(255, 255, 255, 0.23);
+  animation-delay: 3s;
+}
+
+/* Circle 8 - Small Upper Right */
+.info-box-bg .c6 {
+  width: 65px;
+  height: 65px;
+  top: 25%;
+  right: 25%;
+  background: rgba(255, 255, 255, 0.19);
+  animation-delay: 3.5s;
+}
+
+/* Animations */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cloudMove {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(10%, 10%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes floatElements {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-40px) rotate(360deg); }
+}

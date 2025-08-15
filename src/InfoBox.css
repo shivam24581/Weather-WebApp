@@ -1,0 +1,61 @@
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 10vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Make the card wider and center text */
+.center > .MuiCard-root {
+  max-width: 250px !important;
+  width: 100%;
+  text-align: center;
+}
+
+/* Resize image to fit card preview */
+.center .MuiCardMedia-root {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Ensure image fills the container properly */
+.center .MuiCardMedia-root img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center all text content within the card */
+.center .MuiCardContent-root {
+  text-align: center;
+}
+
+.center .MuiTypography-root {
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .center {
+    padding: 10px;
+  }
+  .center > .MuiCard-root {
+    max-width: 90% !important;
+  }
+  .center .MuiCardMedia-root {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .center .MuiCardMedia-root {
+    height: 180px;
+  }
+}
